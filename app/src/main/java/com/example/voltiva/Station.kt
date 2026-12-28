@@ -18,6 +18,8 @@ data class Station(
     val powerKw: Int,
     val connectors: List<String>,
     val open24h: Boolean,
+    // How many cars can charge here at once. Every new field in stations.json needs a line here too.
+    val spots: Int,
 )
 
 /** Reads all stations from the bundled assets/stations.json file. */

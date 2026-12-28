@@ -137,7 +137,7 @@ fun StationListScreenPreview() {
     val station = Station(
         id = "bb-2", name = "Nabijacka Europa", address = "Na Troskach, Banska Bystrica", city = "Banska Bystrica",
         latitude = 48.7378, longitude = 19.1521, powerKw = 150,
-        connectors = listOf("CCS", "TYPE_2"), open24h = true,
+        connectors = listOf("CCS", "TYPE_2"), open24h = true, spots = 4,
     )
     VoltivaTheme {
         StationListScreen(stations = listOf(station), onStationClick = {}, onSettingsClick = {})

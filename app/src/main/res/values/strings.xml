@@ -1,20 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="sk">
     <string name="app_name">Voltiva</string>
     <string name="settings">Nastavenia</string>
-    <string name="back">Spat</string>
-    <string name="empty_list">Nastaveniam nevyhovuje ziadna stanica</string>
-    <string name="power_kw">Vykon: %1$d kW</string>
+    <string name="back">Späť</string>
+    <string name="empty_list">Nastaveniam nevyhovuje žiadna stanica</string>
+    <string name="power_kw">Výkon: %1$d kW</string>
     <string name="connectors">Konektory: %1$s</string>
-    <string name="open_24h_yes">Otvorene nonstop</string>
-    <string name="open_24h_no">Obmedzene otvaracie hodiny</string>
-    <string name="open_in_maps">Otvorit v mapach</string>
-    <string name="no_maps_app">Nenasla sa aplikacia s mapami</string>
-    <string name="station_image">Nabijacia stanica</string>
+    <string name="open_24h_yes">Otvorené nonstop</string>
+    <string name="open_24h_no">Obmedzené otváracie hodiny</string>
+    <string name="open_in_maps">Otvoriť v mapách</string>
+    <string name="no_maps_app">Nenašla sa aplikácia s mapami</string>
+    <string name="station_image">Nabíjacia stanica</string>
     <string name="connector_filter">Konektor</string>
-    <string name="connector_all">Vsetky</string>
+    <string name="connector_all">Všetky</string>
     <string name="connector_type_2">Typ 2</string>
     <string name="connector_ccs">CCS</string>
     <string name="connector_chademo">CHAdeMO</string>
     <string name="only_open_24h">Len nonstop</string>
-    <string name="save">Ulozit</string>
+    <string name="save">Uložiť</string>
+    <string name="spots_total">Počet miest: %1$d</string>
 </resources>

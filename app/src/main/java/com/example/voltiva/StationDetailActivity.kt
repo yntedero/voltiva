@@ -110,6 +110,7 @@ fun StationDetailScreen(
             Text(stringResource(R.string.power_kw, station.powerKw))
             Text(stringResource(R.string.connectors, connectorText))
             Text(stringResource(if (station.open24h) R.string.open_24h_yes else R.string.open_24h_no))
+            Text(stringResource(R.string.spots_total, station.spots))
             Button(onClick = onOpenInMapsClick) {
                 Text(stringResource(R.string.open_in_maps))
             }
@@ -123,7 +124,7 @@ fun StationDetailScreenPreview() {
     val station = Station(
         id = "bb-9", name = "Nabijacka Kremnicka", address = "Kremnicka, Banska Bystrica", city = "Banska Bystrica",
         latitude = 48.7230, longitude = 19.1200, powerKw = 150,
-        connectors = listOf("CCS", "CHADEMO", "TYPE_2"), open24h = true,
+        connectors = listOf("CCS", "CHADEMO", "TYPE_2"), open24h = true, spots = 4,
     )
     VoltivaTheme {
         StationDetailScreen(station = station, onBackClick = {}, onOpenInMapsClick = {})

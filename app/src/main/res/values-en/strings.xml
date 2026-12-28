@@ -17,4 +17,5 @@
     <string name="connector_chademo">CHAdeMO</string>
     <string name="only_open_24h">Only open 24/7</string>
     <string name="save">Save</string>
+    <string name="spots_total">Charging spots: %1$d</string>
 </resources>

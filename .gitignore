@@ -64,8 +64,9 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# Claude Code / AI tooling local state
-.claude/settings.local.json
+# Claude Code / AI tooling local state and plans
+.claude/
+.softigo/
 GATES.md
 
 # Local planning docs, not committed
