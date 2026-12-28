@@ -41,7 +41,7 @@ class StationDetailActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val stationId = intent.getStringExtra(EXTRA_STATION_ID)
-        val station = loadStations(this).find { it.id == stationId }
+        val station = findStation(loadStations(this), stationId)
         if (station == null) {
             finish()
             return
@@ -80,7 +80,7 @@ fun StationDetailScreen(
     onBackClick: () -> Unit,
     onOpenInMapsClick: () -> Unit,
 ) {
-    val connectorText = station.connectors.map { stringResource(connectorLabel(it)) }.joinToString(", ")
+    val connectorText = connectorNames(station)
 
     Scaffold(
         topBar = {

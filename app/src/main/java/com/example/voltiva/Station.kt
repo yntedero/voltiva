@@ -1,6 +1,8 @@
 package com.example.voltiva
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.text.Collator
@@ -33,11 +35,34 @@ fun loadStations(context: Context): List<Station> {
  * The Slovak collator puts letters like C and S with a hacek in the right place.
  */
 fun sortStations(stations: List<Station>, settings: AppSettings): List<Station> {
+    val result = mutableListOf<Station>()
+    for (station in stations) {
+        var matches = true
+        if (settings.connectorFilter != "ALL" && settings.connectorFilter !in station.connectors) {
+            matches = false
+        }
+        if (settings.onlyOpen24h && !station.open24h) {
+            matches = false
+        }
+        if (matches) {
+            result.add(station)
+        }
+    }
+
+    // sortWith asks this question for pairs of stations: which name comes first?
     val collator = Collator.getInstance(Locale.forLanguageTag("sk"))
-    return stations
-        .filter { settings.connectorFilter == "ALL" || settings.connectorFilter in it.connectors }
-        .filter { !settings.onlyOpen24h || it.open24h }
-        .sortedWith { first, second -> collator.compare(first.name, second.name) }
+    result.sortWith { first, second -> collator.compare(first.name, second.name) }
+    return result
+}
+
+/** Finds the station with the given id, or null when there is no such station. */
+fun findStation(stations: List<Station>, id: String?): Station? {
+    for (station in stations) {
+        if (station.id == id) {
+            return station
+        }
+    }
+    return null
 }
 
 /** The string resource with the readable name of a connector value, or of "ALL". */
@@ -47,4 +72,17 @@ fun connectorLabel(connector: String): Int = when (connector) {
     "CCS" -> R.string.connector_ccs
     "CHADEMO" -> R.string.connector_chademo
     else -> error("Unknown connector: $connector")
+}
+
+/** The readable connector names of a station in one text, for example "CCS, Typ 2". */
+@Composable
+fun connectorNames(station: Station): String {
+    var text = ""
+    for (connector in station.connectors) {
+        if (text != "") {
+            text += ", "
+        }
+        text += stringResource(connectorLabel(connector))
+    }
+    return text
 }

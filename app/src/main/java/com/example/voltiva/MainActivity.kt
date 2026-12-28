@@ -120,7 +120,7 @@ fun StationListScreen(
 
 @Composable
 fun StationCard(station: Station, onClick: () -> Unit) {
-    val connectorText = station.connectors.map { stringResource(connectorLabel(it)) }.joinToString(", ")
+    val connectorText = connectorNames(station)
 
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {

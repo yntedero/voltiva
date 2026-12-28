@@ -102,7 +102,7 @@ fun SettingsScreen(
                     Text(stringResource(connectorLabel(connectorFilter)))
                 }
                 DropdownMenu(expanded = dropdownOpen, onDismissRequest = { dropdownOpen = false }) {
-                    connectorOptions.forEach { connector ->
+                    for (connector in connectorOptions) {
                         DropdownMenuItem(
                             text = { Text(stringResource(connectorLabel(connector))) },
                             onClick = {

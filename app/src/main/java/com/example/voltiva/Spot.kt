@@ -19,13 +19,17 @@ data class Spot(
  * about 6 places out of 10 are taken, each for 5 to 90 minutes.
  */
 fun generateSpots(count: Int): List<Spot> {
-    return (1..count).map { number ->
+    val spots = mutableListOf<Spot>()
+    for (number in 1..count) {
         val isTaken = Random.nextInt(10) < 6
-        Spot(
-            number = number,
-            chargingMinutes = if (isTaken) Random.nextInt(5, 91) else null,
-        )
+        if (isTaken) {
+            val minutes = Random.nextInt(5, 91)
+            spots.add(Spot(number, minutes))
+        } else {
+            spots.add(Spot(number, null))
+        }
     }
+    return spots
 }
 
 // The places made up so far, by station id. They stay the same until the app is closed,
@@ -34,7 +38,12 @@ private val spotsByStation = mutableMapOf<String, List<Spot>>()
 
 /** The places of a station: made up the first time, then always the same list. */
 fun spotsOf(station: Station): List<Spot> {
-    return spotsByStation.getOrPut(station.id) { generateSpots(station.spots) }
+    var spots = spotsByStation[station.id]
+    if (spots == null) {
+        spots = generateSpots(station.spots)
+        spotsByStation[station.id] = spots
+    }
+    return spots
 }
 
 /** How many of the places are free. */
