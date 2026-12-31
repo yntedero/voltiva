@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,8 +19,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -28,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,7 +45,8 @@ class MainActivity : ComponentActivity() {
 
     private var stations: List<Station> = emptyList()
 
-    // Compose redraws the screen whenever this value changes.
+    // Compose redraws the screen whenever one of these two values changes.
+    private var settings by mutableStateOf(AppSettings())
     private var reservation by mutableStateOf<Reservation?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,17 +58,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             VoltivaTheme {
                 StationListScreen(
-                    stations = sortStations(stations),
+                    stations = sortStations(stations, settings),
                     reservation = reservation,
                     onStationClick = { station -> openStationDetail(station) },
+                    onSettingsClick = { startActivity(Intent(this, SettingsActivity::class.java)) },
                 )
             }
         }
     }
 
-    // Runs also when the user comes back from the detail, so a new reservation shows at once.
+    // Runs also when the user comes back from another screen, so saved changes show at once.
     override fun onResume() {
         super.onResume()
+        settings = loadSettings(this)
         reservation = loadReservation(this)
     }
 
@@ -78,10 +87,18 @@ fun StationListScreen(
     stations: List<Station>,
     reservation: Reservation?,
     onStationClick: (Station) -> Unit,
+    onSettingsClick: () -> Unit,
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.app_name)) })
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onSettingsClick) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
+                    }
+                },
+            )
         },
     ) { innerPadding ->
         // BoxWithConstraints tells us how wide the screen is (maxWidth).
@@ -110,6 +127,13 @@ fun StationList(
     onStationClick: (Station) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (stations.isEmpty()) {
+        Box(modifier = modifier.padding(16.dp), contentAlignment = Alignment.Center) {
+            Text(stringResource(R.string.empty_list))
+        }
+        return
+    }
+
     // One column on a narrow list, more columns when there is room.
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 300.dp),
@@ -136,12 +160,7 @@ fun StationCard(station: Station, freeCount: Int, onClick: () -> Unit) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(station.name, style = MaterialTheme.typography.titleMedium)
             Text(station.city)
-            Text(stringResource(R.string.connectors, connectorText))
-            if (station.open24h) {
-                Text(stringResource(R.string.open_24h_yes))
-            } else {
-                Text(stringResource(R.string.open_24h_no))
-            }
+            Text(connectorText)
             Text(stringResource(R.string.spots_free, freeCount, station.spots.size))
         }
     }

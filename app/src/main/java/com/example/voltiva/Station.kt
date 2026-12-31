@@ -32,13 +32,22 @@ fun loadStations(context: Context): List<Station> {
 }
 
 /**
- * Sorts the stations by name. The list from the file stays as it is, the result is a new list.
+ * Keeps only the stations that match the settings and sorts them by name.
  * The Slovak collator puts letters like C and S with a hacek in the right place.
  */
-fun sortStations(stations: List<Station>): List<Station> {
+fun sortStations(stations: List<Station>, settings: AppSettings): List<Station> {
     val result = mutableListOf<Station>()
     for (station in stations) {
-        result.add(station)
+        var matches = true
+        if (settings.connectorFilter != "ALL" && settings.connectorFilter !in station.connectors) {
+            matches = false
+        }
+        if (settings.onlyOpen24h && !station.open24h) {
+            matches = false
+        }
+        if (matches) {
+            result.add(station)
+        }
     }
 
     // sortWith asks this question for pairs of stations: which name comes first?
@@ -59,6 +68,7 @@ fun findStation(stations: List<Station>, id: String?): Station? {
 
 /** The string resource with the readable name of a connector value, or of "ALL". */
 fun connectorLabel(connector: String): Int = when (connector) {
+    "ALL" -> R.string.connector_all
     "TYPE_2" -> R.string.connector_type_2
     "CCS" -> R.string.connector_ccs
     "CHADEMO" -> R.string.connector_chademo
