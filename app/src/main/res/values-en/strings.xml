@@ -1,8 +1,6 @@
 <resources>
     <string name="app_name">Voltiva</string>
-    <string name="settings">Settings</string>
     <string name="back">Back</string>
-    <string name="empty_list">No stations match your settings</string>
     <string name="power_kw">Power: %1$d kW</string>
     <string name="connectors">Connectors: %1$s</string>
     <string name="open_24h_yes">Open 24/7</string>
@@ -10,12 +8,16 @@
     <string name="open_in_maps">Open in Maps</string>
     <string name="no_maps_app">No maps app found</string>
     <string name="station_image">Charging station</string>
-    <string name="connector_filter">Connector</string>
-    <string name="connector_all">All</string>
     <string name="connector_type_2">Type 2</string>
     <string name="connector_ccs">CCS</string>
     <string name="connector_chademo">CHAdeMO</string>
-    <string name="only_open_24h">Only open 24/7</string>
-    <string name="save">Save</string>
-    <string name="spots_total">Charging spots: %1$d</string>
+    <string name="spots_free">Free spots: %1$d of %2$d</string>
+    <string name="spots_title">Charging spots</string>
+    <string name="spot_number">Spot %1$d</string>
+    <string name="spot_free">Free</string>
+    <string name="spot_charging">Charging for %1$d min</string>
+    <string name="spot_reserved">Reserved for you, %1$s left</string>
+    <string name="reserve">Reserve</string>
+    <string name="cancel_reservation">Cancel</string>
+    <string name="already_reserved">You already have a reservation</string>
 </resources>

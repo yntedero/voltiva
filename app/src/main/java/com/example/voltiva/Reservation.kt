@@ -27,7 +27,10 @@ private const val KEY_ENDS_AT = "ends_at"
  */
 fun loadReservation(context: Context): Reservation? {
     val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    val stationId = prefs.getString(KEY_STATION_ID, null) ?: return null
+    val stationId = prefs.getString(KEY_STATION_ID, null)
+    if (stationId == null) {
+        return null
+    }
     val reservation = Reservation(
         stationId = stationId,
         spotNumber = prefs.getInt(KEY_SPOT_NUMBER, 0),
@@ -46,7 +49,9 @@ fun loadReservation(context: Context): Reservation? {
  * The user can hold only one place, so this returns false and changes nothing when a reservation is already running.
  */
 fun reserveSpot(context: Context, stationId: String, spotNumber: Int): Boolean {
-    if (loadReservation(context) != null) return false
+    if (loadReservation(context) != null) {
+        return false
+    }
 
     val endsAtMillis = System.currentTimeMillis() + RESERVATION_MINUTES * 60 * 1000
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {
@@ -80,4 +85,16 @@ fun formatTimeLeft(seconds: Int): String {
     }
 
     return minutes.toString() + ":" + restText
+}
+
+/**
+ * How many places of the station are free right now.
+ * The place the user reserved is not free any more, so it is taken off.
+ */
+fun countFreeSpotsAt(station: Station, reservation: Reservation?): Int {
+    var freeCount = countFreeSpots(spotsOf(station))
+    if (reservation != null && reservation.stationId == station.id) {
+        freeCount = freeCount - 1
+    }
+    return freeCount
 }

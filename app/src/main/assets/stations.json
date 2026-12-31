@@ -1,7 +1,7 @@
 [
-  { "id": "bb-1", "name": "Nabíjačka Námestie SNP", "address": "Námestie SNP, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7357, "longitude": 19.1459, "powerKw": 22, "connectors": ["TYPE_2"], "open24h": false, "spots": 2 },
-  { "id": "bb-2", "name": "Nabíjačka Európa", "address": "Na Troskách, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7378, "longitude": 19.1521, "powerKw": 150, "connectors": ["CCS", "TYPE_2"], "open24h": true, "spots": 6 },
-  { "id": "bb-3", "name": "Nabíjačka Radvaň", "address": "Mládežnícka, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7185, "longitude": 19.1488, "powerKw": 50, "connectors": ["CCS", "CHADEMO"], "open24h": true, "spots": 4 },
-  { "id": "bb-4", "name": "Nabíjačka Sásová", "address": "Rudohorská, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7560, "longitude": 19.1770, "powerKw": 50, "connectors": ["CCS", "TYPE_2"], "open24h": false, "spots": 3 },
-  { "id": "bb-5", "name": "Nabíjačka Kremnička", "address": "Kremnička, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7230, "longitude": 19.1200, "powerKw": 150, "connectors": ["CCS", "CHADEMO", "TYPE_2"], "open24h": true, "spots": 4 }
+  { "id": "bb-1", "name": "Nabíjačka Námestie SNP", "address": "Námestie SNP, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7357, "longitude": 19.1459, "powerKw": 22, "connectors": ["TYPE_2"], "open24h": false, "spots": [0, 48] },
+  { "id": "bb-2", "name": "Nabíjačka Európa", "address": "Na Troskách, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7378, "longitude": 19.1521, "powerKw": 150, "connectors": ["CCS", "TYPE_2"], "open24h": true, "spots": [25, 0, 0, 62, 8, 0] },
+  { "id": "bb-3", "name": "Nabíjačka Radvaň", "address": "Mládežnícka, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7185, "longitude": 19.1488, "powerKw": 50, "connectors": ["CCS", "CHADEMO"], "open24h": true, "spots": [0, 35, 17, 0] },
+  { "id": "bb-4", "name": "Nabíjačka Sásová", "address": "Rudohorská, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7560, "longitude": 19.1770, "powerKw": 50, "connectors": ["CCS", "TYPE_2"], "open24h": false, "spots": [71, 0, 0] },
+  { "id": "bb-5", "name": "Nabíjačka Kremnička", "address": "Kremnička, Banská Bystrica", "city": "Banská Bystrica", "latitude": 48.7230, "longitude": 19.1200, "powerKw": 150, "connectors": ["CCS", "CHADEMO", "TYPE_2"], "open24h": true, "spots": [12, 54, 0, 90] }
 ]

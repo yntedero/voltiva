@@ -1,7 +1,5 @@
 package com.example.voltiva
 
-import kotlin.random.Random
-
 /**
  * One charging place at a station.
  * chargingMinutes is null when the place is free, otherwise it says how long the car has been charging.
@@ -15,33 +13,19 @@ data class Spot(
 }
 
 /**
- * Makes up the places of one station. There is no server, so who is charging is random:
- * about 6 places out of 10 are taken, each for 5 to 90 minutes.
+ * The places of one station. There is no server, so who is charging is written in stations.json:
+ * "spots": [0, 35, 17, 0] means four places, the first and the last one are free.
  */
-fun generateSpots(count: Int): List<Spot> {
-    val spots = mutableListOf<Spot>()
-    for (number in 1..count) {
-        val isTaken = Random.nextInt(10) < 6
-        if (isTaken) {
-            val minutes = Random.nextInt(5, 91)
-            spots.add(Spot(number, minutes))
-        } else {
-            spots.add(Spot(number, null))
-        }
-    }
-    return spots
-}
-
-// The places made up so far, by station id. They stay the same until the app is closed,
-// so the list and the detail screen show the same numbers.
-private val spotsByStation = mutableMapOf<String, List<Spot>>()
-
-/** The places of a station: made up the first time, then always the same list. */
 fun spotsOf(station: Station): List<Spot> {
-    var spots = spotsByStation[station.id]
-    if (spots == null) {
-        spots = generateSpots(station.spots)
-        spotsByStation[station.id] = spots
+    val spots = mutableListOf<Spot>()
+    var number = 1
+    for (minutes in station.spots) {
+        if (minutes == 0) {
+            spots.add(Spot(number, null))
+        } else {
+            spots.add(Spot(number, minutes))
+        }
+        number++
     }
     return spots
 }

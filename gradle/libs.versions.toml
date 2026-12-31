@@ -13,6 +13,9 @@ composeBom = "2026.09.00"
 # JSON
 kotlinxSerialization = "1.11.0"
 
+# Map (OpenStreetMap)
+osmdroid = "6.1.20"
+
 [libraries]
 # AndroidX
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -29,6 +32,9 @@ androidx-compose-material-icons-core = { group = "androidx.compose.material", na
 
 # JSON
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# Map (OpenStreetMap)
+osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
 
 [bundles]
 compose = [

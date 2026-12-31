@@ -1,8 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="sk">
     <string name="app_name">Voltiva</string>
-    <string name="settings">Nastavenia</string>
     <string name="back">Späť</string>
-    <string name="empty_list">Nastaveniam nevyhovuje žiadna stanica</string>
     <string name="power_kw">Výkon: %1$d kW</string>
     <string name="connectors">Konektory: %1$s</string>
     <string name="open_24h_yes">Otvorené nonstop</string>
@@ -10,12 +8,16 @@
     <string name="open_in_maps">Otvoriť v mapách</string>
     <string name="no_maps_app">Nenašla sa aplikácia s mapami</string>
     <string name="station_image">Nabíjacia stanica</string>
-    <string name="connector_filter">Konektor</string>
-    <string name="connector_all">Všetky</string>
     <string name="connector_type_2">Typ 2</string>
     <string name="connector_ccs">CCS</string>
     <string name="connector_chademo">CHAdeMO</string>
-    <string name="only_open_24h">Len nonstop</string>
-    <string name="save">Uložiť</string>
-    <string name="spots_total">Počet miest: %1$d</string>
+    <string name="spots_free">Voľné miesta: %1$d z %2$d</string>
+    <string name="spots_title">Nabíjacie miesta</string>
+    <string name="spot_number">Miesto %1$d</string>
+    <string name="spot_free">Voľné</string>
+    <string name="spot_charging">Nabíja sa %1$d min</string>
+    <string name="spot_reserved">Rezervované pre vás, zostáva %1$s</string>
+    <string name="reserve">Rezervovať</string>
+    <string name="cancel_reservation">Zrušiť</string>
+    <string name="already_reserved">Už máte jednu rezerváciu</string>
 </resources>
