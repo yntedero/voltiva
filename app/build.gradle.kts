@@ -46,4 +46,7 @@ dependencies {
 
     // Reads the bundled stations.json
     implementation(libs.kotlinx.serialization.json)
+
+    // OpenStreetMap map on the first screen
+    implementation(libs.osmdroid.android)
 }

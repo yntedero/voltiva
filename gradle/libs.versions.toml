@@ -1,17 +1,20 @@
 [versions]
 # Build
-agp = "9.4.1"
+agp = "9.5.3"
 kotlin = "2.4.20"
 
 # AndroidX
 coreKtx = "1.19.0"
 activityCompose = "1.13.0"
 
-# Compose (the BOM pins ui, foundation, material3 and tooling)
+# Compose (the BOM pins ui, foundation, material3, icons and tooling)
 composeBom = "2026.09.00"
 
 # JSON
 kotlinxSerialization = "1.11.0"
+
+# Map (OpenStreetMap)
+osmdroid = "6.1.20"
 
 [libraries]
 # AndroidX
@@ -25,9 +28,13 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
 
 # JSON
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# Map (OpenStreetMap)
+osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
 
 [bundles]
 compose = [
@@ -35,6 +42,7 @@ compose = [
     "androidx-compose-ui-tooling-preview",
     "androidx-compose-foundation",
     "androidx-compose-material3",
+    "androidx-compose-material-icons-core",
 ]
 
 [plugins]
